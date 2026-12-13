@@ -1,6 +1,5 @@
 # Lab 1 – Getting Started and Codebase Exploration with Claude Code
 
-**Course:** Claude Code for Developers – iPatientCare  
 **Duration:** 30–45 minutes  
 **Level:** Fundamental to Intermediate  
 **IDE:** Visual Studio Code  
