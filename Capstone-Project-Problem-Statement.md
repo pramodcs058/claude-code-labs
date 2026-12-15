@@ -1,7 +1,7 @@
 # Capstone Project – QuickKart Order History Enhancement
 
 **Challenge:** Deliver an Azure DevOps work item end to end using Claude Code and the Azure DevOps MCP Server  
-**Suggested duration:** 2–3 hours  
+**Suggested duration:** 2 hours  
 **Level:** Fundamental to Intermediate  
 **Working mode:** Individual or pairs  
 **Primary tools:** Claude Code, Visual Studio Code, Git, Azure DevOps Boards, Azure Repos and Azure DevOps MCP Server
