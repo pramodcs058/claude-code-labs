@@ -1,11 +1,5 @@
 # Claude Code – Common and Useful Slash Commands
 
-**Audience:** Developers learning Claude Code  
-**Use with:** Claude Code in the VS Code extension or terminal  
-**Purpose:** A practical reference to 30 commands for project setup, development, context management, integrations, debugging and code review.
-
-> **Important:** Type these commands at the Claude Code prompt, not in a normal PowerShell or operating-system terminal. Availability and behavior can vary by Claude Code version, interface, account plan, organization settings and enabled integrations. Type `/` in Claude Code to see the commands available in your current session. If a command is unavailable, check the current official command reference linked at the end of this file.
-
 ## 1. Project setup and development workflow
 
 ### 1. `/help`
