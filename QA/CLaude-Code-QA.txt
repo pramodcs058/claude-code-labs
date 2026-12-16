@@ -1,0 +1,698 @@
+CLaude-Code-QA
+
+
+
+Lab-1: Generate QA Test Scenarios with Claude Code
+
+Lab-2: Generate Gherkin Feature Files with Claude Code
+
+Lab-3: Build UI Automation Tests with C#, NUnit, Selenium WebDriver, and Claude Code.
+
+
+------------------------------------------------------------------------
+
+
+Project: Healthcare-QA-Automation
+
+
+Demo prompt – Establish project context
+
+I am working on a Healthcare Appointment Management System.
+
+Act as a Senior QA Automation Engineer.
+
+Our automation technology stack is:
+- Programming language: C#
+- IDE: Visual Studio Code
+- UI automation: Selenium WebDriver
+- Test framework: NUnit
+- API testing: HttpClient or RestSharp
+- Design pattern: Page Object Model
+
+Our application supports:
+- Patient registration
+- Doctor search
+- Appointment scheduling
+- Appointment rescheduling
+- Appointment cancellation
+
+Create a CLAUDE.md file containing:
+1. Project context
+2. Automation architecture
+3. Coding standards
+4. NUnit naming conventions
+5. Selenium best practices
+6. API testing conventions
+7. Test data guidelines
+8. Execution commands
+9. Reporting standards
+
+Important:
+- Never use real patient data.
+- Prefer explicit waits over Thread.Sleep.
+- Use Page Object Model for UI automation.
+- Every test must have meaningful assertions.
+- Do not introduce a new framework without explaining the reason.
+
+------------------------------------------------------------------------
+
+Demo: Explore the entire Project
+
+Act as a Senior QA Automation Architect.
+
+Explore the entire current C# automation project.
+
+Identify:
+1. Application architecture and modules.
+2. Existing Selenium WebDriver configuration.
+3. NUnit test execution structure.
+4. Page Object Model implementation.
+5. Test data management approach.
+6. API automation implementation, if available.
+7. Reporting and logging mechanisms.
+8. Test execution and configuration setup.
+
+Identify reusable components and existing conventions.
+
+Do not modify any files.
+
+Provide:
+- Project architecture summary.
+- Test execution flow.
+- Strengths of the current framework.
+- Technical debt and improvement opportunities.
+- Areas where Claude Code can accelerate QA activities.
+
+Prioritize findings based on business impact.
+
+------------------------------------------------------------------------
+
+Demo: Demonstrate Claude's ability to navigate the project.
+P1:
+Explain how a UI test executes from the NUnit test method to the Selenium WebDriver.
+Trace the execution flow through the Page Object classes, browser initialization and assertions.
+
+P2:
+Identify duplicated code across the test classes.
+Which components should be converted into reusable methods or shared utilities?
+
+P3:
+Identify tests that are potentially flaky.
+Look for hard-coded waits, unstable selectors, test dependencies and shared test data.
+
+------------------------------------------------------------------------
+
+Demo: Map the QA lifecycle to AI opportunities
+
+Consider our Healthcare Appointment Management
+System and existing C# Selenium NUnit framework.
+
+Map AI opportunities across the complete QA
+lifecycle.
+
+Include these stages:
+
+1. Requirement analysis
+2. Test planning
+3. Test scenario generation
+4. Test data generation
+5. API automation
+6. UI automation
+7. Test execution
+8. Failure analysis
+9. Regression testing
+10. Test reporting
+
+For each stage, provide:
+
+- Traditional QA approach
+- AI-assisted QA approach
+- How Claude Code can help
+- Expected benefits
+- Risks and human validation required
+
+Return the result as a structured table.
+
+Do not assume that AI should replace existing
+automation tools.
+
+
+------------------------------------------------------------------------
+
+Demo: Deterministic testing versus AI-driven testing
+
+Explain the difference between testing these two scenarios.
+
+Scenario 1:
+Appointment booking returns HTTP 409 when a slot is already occupied.
+
+Scenario 2:
+An AI model generates a visit summary from a synthetic clinical note.
+
+Explain:
+- What should be asserted?
+- How do we define correctness?
+- What failure conditions should be checked?
+- Why is exact string comparison insufficient
+  for the AI-generated summary?
+
+
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+
+Module 2 – PRD to Test Design Using AI
+
+
+Demo: Convert a healthcare PRD into testable requirements
+
+@docs/appointment-prd.md
+
+Act as a Senior QA Analyst.
+Analyze this PRD and extract all requirements.
+
+Create two tables:
+Table 1: Functional Requirements
+- Requirement ID
+- Requirement description
+- Business rule
+- Priority
+- Testability
+
+Table 2: Non-Functional Requirements
+- Requirement ID
+- Requirement description
+- Measurement criteria
+- Test approach
+
+Use IDs FR-01, FR-02 and NFR-01, NFR-02.
+Do not invent missing requirements.
+Clearly identify assumptions and ambiguities separately.
+
+
+------------------------------------------------------------------------
+
+Demo: Generate positive, negative and boundary test scenarios
+
+@docs/appointment-prd.md
+
+Generate comprehensive test scenarios for the appointment booking functionality.
+
+Cover:
+1. Positive scenarios
+2. Negative scenarios
+3. Boundary value scenarios
+4. Validation scenarios
+5. Security scenarios
+6. Integration scenarios
+
+For every scenario provide:
+- Test Case ID
+- Requirement ID
+- Scenario description
+- Preconditions
+- Test steps
+- Test data
+- Expected result
+- Priority
+- Test type
+
+Pay special attention to:
+- Double booking
+- Invalid patient ID
+- Missing mandatory fields
+- Past appointment dates
+- Invalid doctor ID
+- Unauthorized booking
+- Simultaneous booking requests
+- Duplicate booking submissions
+
+Use synthetic data only.
+
+Save the output in: tests/scenarios.md
+
+------------------------------------------------------------------------
+
+Generating scenario.md file
+
+
+Create a detailed file named `tests/scenarios.md` for the Healthcare Appointment Management System.
+
+First, explore the project requirements, application source code, API endpoints, business rules, and existing documentation.
+
+Generate comprehensive test scenarios covering the following modules:
+
+1. Patient Registration
+2. Patient Login and Authentication
+3. Doctor Listing and Search
+4. Doctor Availability and Slot Management
+5. Appointment Booking
+6. Appointment Rescheduling
+7. Appointment Cancellation
+8. Appointment History
+
+For each test scenario, include:
+
+- Scenario ID (e.g., TS-001)
+- Module
+- Scenario title
+- Requirement or business rule covered
+- Preconditions
+- Test steps
+- Test data
+- Expected result
+- Priority (High/Medium/Low)
+- Test type (Positive/Negative/Boundary/Integration/Security)
+
+Include scenarios for:
+- Valid and invalid inputs
+- Mandatory field validation
+- Duplicate patient registration
+- Invalid login credentials
+- Booking appointments for past dates
+- Booking an already reserved slot
+- Rescheduling to unavailable slots
+- Cancelling appointments
+- Verifying that cancelled slots become available
+- Unauthorized API access
+- Invalid and missing API parameters
+- Concurrent appointment booking attempts
+
+Also include:
+- A requirement-to-test-scenario traceability matrix.
+- Identified requirement gaps and assumptions.
+- A summary of scenario coverage by module and test type.
+
+Important instructions:
+- Use realistic but synthetic healthcare data.
+- Do not include real patient information.
+- Do not generate automation code yet.
+- Do not assume functionality that is not implemented or documented. Clearly mark assumptions and gaps.
+- Save the final output in `tests/scenarios.md`.
+- Validate that the Markdown file is readable and properly structured.
+
+
+------------------------------------------------------------------------
+
+Demo: Generate BDD Gherkin scenarios
+
+@tests/scenarios.md
+
+Convert the appointment booking scenarios into BDD Gherkin feature files.
+
+Create:
+- features/appointment-booking.feature
+- features/appointment-cancellation.feature
+- features/appointment-rescheduling.feature
+
+Follow these standards:
+1. Use Given, When and Then appropriately.
+2. Reuse common steps.
+3. Use Scenario Outline for data-driven tests.
+4. Include positive and negative scenarios.
+5. Include boundary conditions.
+6. Use synthetic patient and doctor data.
+7. Maintain traceability to requirement IDs.
+
+Do not generate automation code yet. Generate only Gherkin specifications.
+
+------------------------------------------------------------------------
+
+Demo: Identify missing requirements and ambiguities
+
+@docs/appointment-prd.md
+
+Act as a skeptical QA Lead.
+Review the PRD and identify:
+1. Ambiguous requirements.
+2. Missing business rules.
+3. Conflicting requirements.
+4. Requirements that are not measurable.
+5. Requirements that cannot be tested objectively.
+
+For every finding provide:
+- Finding ID
+- Original requirement
+- Identified gap
+- Risk to the business
+- Question to ask the Product Owner
+- Suggested acceptance criteria
+
+Do not silently assume missing business rules.
+
+
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+
+Module 3 – Automation Acceleration Using AI
+
+Demo: Generate API automation tests using Claude Code
+
+Step 1: Provide an API specification
+Create api/openapi.yaml with a simplified appointment API contract.
+
+openapi: 3.0.3
+
+info:
+  title: Healthcare Appointment API
+  version: 1.0.0
+
+servers:
+  - url: https://localhost:7001/api
+
+paths:
+  /appointments:
+    post:
+      summary: Book an appointment
+      operationId: bookAppointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - patientId
+                - doctorId
+                - appointmentDate
+              properties:
+                patientId:
+                  type: string
+                  example: SYN-P1001
+                doctorId:
+                  type: string
+                  example: DOC-1001
+                appointmentDate:
+                  type: string
+                  format: date-time
+
+      responses:
+        '201':
+          description: Appointment successfully created
+        '400':
+          description: Invalid request
+        '401':
+          description: Unauthorized
+        '409':
+          description: Appointment slot already booked
+
+  /appointments/{id}:
+    get:
+      summary: Get appointment details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Appointment details
+        '404':
+          description: Appointment not found
+
+
+
+Step 2: Ask Claude to generate NUnit API tests
+@api/openapi.yaml
+
+Act as a Senior C# API Automation Engineer.
+Analyze this OpenAPI specification.
+Generate API automation tests using:
+- C#
+- NUnit
+- HttpClient
+- System.Text.Json
+
+Create tests under:
+tests/Healthcare.QA.Tests/Api/
+
+Cover:
+1. Successful appointment booking (201)
+2. Missing patient ID (400)
+3. Invalid doctor ID (400 or documented error)
+4. Unauthorized request (401)
+5. Double booking (409)
+6. Retrieving an existing appointment (200)
+7. Retrieving a non-existing appointment (404)
+
+Requirements:
+- Follow Arrange, Act, Assert.
+- Create reusable API client methods.
+- Use NUnit [TestCase] where appropriate.
+- Keep test data separate.
+- Use synthetic data only.
+- Do not hardcode credentials.
+- Assert response codes and relevant response fields.
+- Do not assume undocumented API behavior.
+
+Before generating files, show me the proposed
+implementation plan and file structure.
+
+
+
+Step 3: Review and execute
+
+Review the generated API automation tests.
+Check:
+- Are assertions meaningful?
+- Are positive and negative cases covered?
+- Is test data reusable?
+- Are response schemas validated?
+- Are tests independent?
+
+Identify improvements before execution.
+
+
+Run: dotnet test
+------------------------------------------------------------------------
+
+
+Demo: Generate Selenium UI automation using C# and NUnit
+
+Step 1: Give Claude the requirement
+
+@docs/appointment-prd.md
+@tests/scenarios.md
+
+Identify the test scenario for:
+
+Successfully booking an available appointment.
+
+Generate Selenium WebDriver automation using C# and NUnit.
+
+Follow these conventions:
+
+- Use Page Object Model.
+- Create AppointmentPage.cs.
+- Create AppointmentBookingTests.cs.
+- Use explicit waits.
+- Prefer stable element locators.
+- Avoid Thread.Sleep.
+- Use meaningful NUnit assertions.
+- Use setup and teardown appropriately.
+- Use reusable browser initialization.
+- Use synthetic patient details.
+
+Before implementation, explain:
+1. Which pages are required?
+2. Which elements must be identified?
+3. Which test data is required?
+4. What assertions will validate success?
+
+Do not assume the actual application selectors. If they are unavailable, use clearly marked placeholder selectors.
+
+
+
+
+
+Step 2: Demonstrate the generated Page Object Model
+
+Prompt:
+Create a reusable page object.
+
+
+
+Step 3: Generate the NUnit test
+Using AppointmentPage.cs, generate a NUnit test class for appointment booking.
+
+Test requirements:
+1. Initialize Chrome WebDriver.
+2. Navigate to the appointment page.
+3. Select a doctor.
+4. Select an available time slot.
+5. Enter synthetic patient details.
+6. Confirm the appointment.
+7. Verify the booking confirmation.
+
+Include:
+- [SetUp]
+- [TearDown]
+- [Test]
+- Explicit waits
+- Meaningful assertions
+- Exception handling where appropriate
+
+Follow the existing framework conventions.
+
+--------------------------------------------------------------------------------------
+
+
+Step 4: Demonstrate iterative automation improvement
+
+Review this Selenium automation script.
+
+Identify potential sources of flaky execution.
+
+Specifically inspect:
+- Hard-coded waits
+- Dynamic elements
+- Unstable XPath expressions
+- Missing synchronization
+- Browser lifecycle management
+- Test independence
+
+Refactor the code without changing the business test scenario. Explain each modification.
+
+
+Follow up Prompt:
+
+The appointment confirmation element is not visible immediately after clicking Confirm.
+
+Analyze the synchronization strategy.
+
+Implement an explicit wait for the confirmation element and provide a meaningful timeout message.
+
+Do not introduce Thread.Sleep.
+
+--------------------------------------------------------------------------------------
+
+Demo: Build a reusable Selenium automation framework
+
+Act as a C# Automation Framework Architect.
+
+Review the existing Selenium NUnit project.
+I want to improve its reusability and maintainability.
+Evaluate the following components:
+1. BaseTest
+2. WebDriverFactory
+3. BasePage
+4. Page Objects
+5. Test Data Factory
+6. Configuration Manager
+7. API Client
+8. Logging
+9. Test Reporting
+
+Propose a reusable framework architecture.
+
+Requirements:
+- Retain C# and NUnit.
+- Retain Selenium WebDriver.
+- Follow Page Object Model.
+- Support parallel execution only where safe.
+- Support multiple browser configurations.
+- Separate test data from test scripts.
+- Support environment-specific configuration.
+- Avoid unnecessary dependencies.
+
+First show the architecture and implementation plan.
+
+Do not modify existing tests until I approve.
+
+--------------------------------------------------------------------------------------
+
+Demo: Fix an existing failed Selenium test
+
+Analyze this Selenium test failure.
+
+Here is the exception:
+OpenQA.Selenium.NoSuchElementException:
+Unable to locate element.
+
+Here is the test method:
+@tests/Healthcare.QA.Tests/UI/
+AppointmentBookingTests.cs
+
+Here is the related page object:
+@tests/Healthcare.QA.Tests/Pages/
+AppointmentPage.cs
+
+Investigate:
+1. Possible root causes.
+2. Whether the locator is incorrect.
+3. Whether the element is dynamically loaded.
+4. Whether navigation is completed.
+5. Whether synchronization is missing.
+
+Rank the possible causes.
+
+For every hypothesis, provide supporting evidence from the code.
+
+Do not immediately rewrite the entire test.
+
+Suggest the smallest corrective change.
+
+--------------------------------------------------------------------------------------
+
+Demo: Convert an existing manual test case into Selenium automation
+
+Sample manual test case:
+Test Case ID: TC-APP-001
+
+Title: Book an appointment successfully
+
+Preconditions:
+- Patient is registered.
+- Doctor is available.
+- Appointment slot is free.
+
+Steps:
+1. Login to the application.
+2. Navigate to Appointments.
+3. Select a doctor.
+4. Select an available date.
+5. Select an available slot.
+6. Click Confirm.
+7. Verify booking confirmation.
+
+Expected Result:
+Appointment should be successfully booked.
+
+
+
+
+Prompt:
+Convert this manual test case into executable C# Selenium NUnit automation.
+
+Use the existing framework architecture.
+
+Requirements:
+- Maintain the test case ID in the test.
+- Follow Page Object Model.
+- Reuse existing page objects.
+- Use synthetic test data.
+- Include appropriate assertions.
+- Capture the test outcome.
+- Do not duplicate existing framework methods.
+
+Before modifying files:
+1. Identify reusable components.
+2. Show the proposed code changes.
+3. Explain the implementation plan.
+
+--------------------------------------------------------------------------------------
+
+
+
+
+
+
+--------------------------------------------------------------------------------------
+
+
+
+
+
+
+--------------------------------------------------------------------------------------
+
